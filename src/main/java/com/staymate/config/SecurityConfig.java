@@ -38,8 +38,15 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-            		.requestMatchers("/api/auth/**", "/api/residents/search/**", "/api/residents/rooms/available/**",
-                            "/api/residents/beds/available/**", "/api/residents/register", "/uploads/**").permitAll().requestMatchers("/api/auth/**", "/api/hostels/public/**").permitAll()
+                .requestMatchers(
+                    "/api/auth/**",
+                    "/api/residents/search/**",
+                    "/api/residents/rooms/available/**",
+                    "/api/residents/beds/available/**",
+                    "/api/residents/register",
+                    "/api/hostels/public/**",
+                    "/uploads/**"
+                ).permitAll()
                 .requestMatchers("/api/superadmin/**").hasRole("SUPER_ADMIN")
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/resident/**").authenticated()
@@ -53,7 +60,11 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:5174"));
+        config.setAllowedOrigins(List.of(
+            "http://localhost:5173",
+            "http://localhost:5174",
+            "https://vercel.app"
+        ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);
