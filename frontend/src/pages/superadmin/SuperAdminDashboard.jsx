@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import Layout from "../../components/Layout";
-import superadminService from "../../services/superadminService";
+import superadminService from "../../services/superAdminService";
 
 function SuperAdminDashboard() {
   const [stats, setStats] = useState(null);
